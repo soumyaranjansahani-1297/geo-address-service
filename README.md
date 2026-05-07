@@ -1,118 +1,50 @@
 # Geo Address Service
 
-A simple FastAPI application to manage address records with geographical coordinates.
+This project is a lightweight FastAPI-based address management service built as part of a technical assessment.
+
+The application allows users to create, update, delete, and retrieve address records along with geographical coordinates. It also supports searching nearby addresses based on latitude, longitude, and distance.
 
 ---
 
-# Features
+## Tech Stack
 
-- Create Address
-- Update Address
-- Delete Address
-- Fetch All Addresses
-- Find Nearby Addresses
-- SQLite Database
-- Input Validation
-- Logging
-- Swagger Documentation
+- Python 3
+- FastAPI
+- SQLite
+- SQLAlchemy
+- Pydantic
+- Uvicorn
 
 ---
 
-# Project Setup
+## Features Implemented
 
-## Step 1: Clone Repository
-
-```bash
-git clone <repository_link>
-```
-
----
-
-## Step 2: Move into Project
-
-```bash
-cd geo_address_service
-```cd
+- Create new address records
+- Update existing addresses
+- Delete addresses
+- Fetch all saved addresses
+- Find nearby addresses using coordinate distance calculation
+- Request validation using Pydantic
+- SQLite database integration
+- Swagger API documentation
+- Basic logging support
 
 ---
 
-## Step 3: Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
----
-
-## Step 4: Activate Virtual Environment
-
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-### Linux / Mac
-
-```bash
-source venv/bin/activate
-```
-
----
-
-## Step 5: Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Step 6: Run Application
-
-```bash
-uvicorn service_app.server:app --reload
-```
-
----
-
-# Swagger Documentation
-
-Open:
+## Project Structure
 
 ```text
-http://127.0.0.1:8000/docs
-```
-
----
-
-# Sample Request Payload
-
-```json
-{
-  "full_name": "Rahul Sharma",
-  "city": "Bangalore",
-  "latitude": 12.9716,
-  "longitude": 77.5946
-}
-```
-
----
-
-# Nearby Address API Example
-
-```text
-GET /nearby-addresses?latitude=12.9716&longitude=77.5946&distance_km=10
-```
-
----
-
-# Why SQLite?
-
-SQLite is lightweight and requires minimal setup, making it suitable for small FastAPI services and local development.
-
----
-
-# Distance Calculation
-
-The application uses the Haversine Formula to calculate the geographical distance between two coordinate points.
+geo_address_service/
+│
+├── service_app/
+│   ├── __init__.py
+│   ├── api_routes.py
+│   ├── db_setup.py
+│   ├── entity_models.py
+│   ├── geo_utils.py
+│   ├── request_schemas.py
+│   └── server.py
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
